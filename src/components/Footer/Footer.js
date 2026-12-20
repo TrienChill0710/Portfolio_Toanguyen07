@@ -13,32 +13,33 @@ import styles from "./Footer.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Falling badges: keywords for UI/UX, Product Design, Design Engineering and AI.
+// Falling badges: product design fundamentals + design engineering / AI.
 const OBJECTS = [
-  "UI Design",
-  "UX Research",
-  "Product Design",
-  "Design Systems",
-  "Prototyping",
-  "Figma",
-  "User Flows",
+  "User Research",
   "Usability Testing",
-  "Journey Maps",
-  "Interaction",
-  "Motion",
-  "Accessibility",
-  "Design Tokens",
-  "Design Engineer",
-  "Front-end",
-  "React",
-  "AI Agents",
-  "Vibe Coding",
-  "Prompt Design",
-  "Gen AI",
-  "AI UX",
-  "Claude",
   "JTBD",
-  "Psychology",
+  "User Flows",
+  "Info Architecture",
+  "Journey Mapping",
+  "Wireframing",
+  "Prototyping",
+  "Product Thinking",
+  "Data-Informed",
+  "Visual Hierarchy",
+  "Typography",
+  "Interaction Design",
+  "Accessibility",
+  "Responsive Design",
+  "Motion Design",
+  "Design Systems",
+  "Design Tokens",
+  "Component Library",
+  "Figma",
+  "Design Engineering",
+  "AI Agents",
+  "Design to Code",
+  "MCP",
+  "Code Prototyping",
 ];
 
 const NAV = [
@@ -405,7 +406,11 @@ export default function Footer() {
         <div className={`container pad ${styles.inner}`}>
           <div className={styles.top}>
             <div className={styles.brand}>
-              <h1>{PROFILE.shortName}</h1>
+              <img
+                className={styles.brandLogo}
+                src="/images/logo.png"
+                alt={PROFILE.shortName}
+              />
               <p>{PROFILE.tagline}</p>
             </div>
 
@@ -455,7 +460,6 @@ export default function Footer() {
                 © {new Date().getFullYear()} {PROFILE.name}
               </p>
               <p className="mono sm">{PROFILE.role}</p>
-              <p className="mono sm">Template by Codegrid</p>
             </div>
           </div>
         </div>

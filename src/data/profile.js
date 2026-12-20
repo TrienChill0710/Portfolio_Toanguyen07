@@ -17,13 +17,13 @@ export const PROFILE = {
 
 // Leave a value empty ("") until you have it; the site shows "Coming soon".
 export const CONTACT = {
-  email: "",
-  phone: "",
-  linkedin: "",
+  email: "Nguyentoan0710201@gmail.com",
+  phone: "0974872719",
+  linkedin: "https://www.linkedin.com/in/nguyen-toan-752082282/",
 };
 
 export const SOCIAL = [
-  { label: "LinkedIn", href: "" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nguyen-toan-752082282/" },
   { label: "Behance", href: "" },
   { label: "Dribbble", href: "" },
 ];

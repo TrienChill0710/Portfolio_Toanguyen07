@@ -1,16 +1,49 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import Copy from "@/components/Copy/Copy";
-import Callout from "@/components/Callout/Callout";
+import FlowSteps from "@/components/FlowSteps/FlowSteps";
 import SectionNav from "@/components/SectionNav/SectionNav";
 import SectionFooter from "@/components/SectionFooter/SectionFooter";
-import { getProject, getNextProject } from "@/data/projects";
+import { getProject, getOtherProjects } from "@/data/projects";
 import styles from "./ProjectDetail.module.css";
 
 // Copy clones a single child, so never hand it a one-item array.
 function single(nodes) {
   return nodes.length === 1 ? nodes[0] : nodes;
+}
+
+// Phone screenshots (narrow + tall) are capped in height and centred so
+// they don't fill the viewport; everything else spans the column.
+function isPhoneShot(img) {
+  return (
+    img.naturalWidth > 0 &&
+    img.naturalWidth < 1000 &&
+    img.naturalHeight > img.naturalWidth * 1.3
+  );
+}
+
+function Figure({ src, alt }) {
+  const imgRef = useRef(null);
+  const [phone, setPhone] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete) setPhone(isPhoneShot(img));
+  }, [src]);
+
+  return (
+    <figure className={`${styles.figure} ${phone ? styles.figurePhone : ""}`}>
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt || ""}
+        loading="lazy"
+        onLoad={(e) => setPhone(isPhoneShot(e.currentTarget))}
+      />
+    </figure>
+  );
 }
 
 function Block({ block }) {
@@ -53,10 +86,20 @@ function Block({ block }) {
       );
 
     case "image":
+      return <Figure src={block.src} alt={block.alt} />;
+
+    case "gallery":
       return (
-        <figure className={styles.figure}>
-          <img src={block.src} alt={block.alt || ""} loading="lazy" />
-        </figure>
+        <div
+          className={styles.gallery}
+          style={{ "--cols": block.images.length }}
+        >
+          {block.images.map((image) => (
+            <figure key={image.src} className={styles.galleryItem}>
+              <img src={image.src} alt={image.alt || ""} loading="lazy" />
+            </figure>
+          ))}
+        </div>
       );
 
     case "table":
@@ -113,22 +156,25 @@ function InfoSection({ title, blocks, isLast }) {
 
 export default function ProjectDetail({ slug }) {
   const project = getProject(slug);
-  const next = getNextProject(slug);
+  const others = getOtherProjects(slug);
   if (!project) return null;
 
   const sections = [
     { title: "Overview", blocks: project.intro.map((text) => ({ type: "text", text })) },
     ...project.sections,
   ];
-  const lastInfoIndex = sections.findLastIndex((s) => s.type !== "preview");
+  const lastInfoIndex = sections.findLastIndex((s) => !s.type);
 
   return (
     <main className={styles.page}>
-      <section className={styles.hero}>
+      <section
+        className={styles.hero}
+        style={{ "--hero-bg": project.hoverColor }}
+      >
         <div className={styles.col}>
           <div className={styles.heroImg}>
             <div className={styles.heroImgWrapper}>
-              <img src={project.cover} alt={project.name} />
+              <img src={project.thumbnail} alt={project.name} />
             </div>
           </div>
         </div>
@@ -199,7 +245,14 @@ export default function ProjectDetail({ slug }) {
       </section>
 
       {sections.map((section, i) =>
-        section.type === "preview" ? (
+        section.type === "flow" ? (
+          <FlowSteps
+            key={i}
+            title={section.title}
+            intro={section.intro}
+            steps={section.steps}
+          />
+        ) : section.type === "preview" ? (
           <section
             key={i}
             className={`${styles.preview} ${styles.previewAuto}`}
@@ -220,29 +273,48 @@ export default function ProjectDetail({ slug }) {
 
       <section className={styles.next}>
         <div className={styles.nextNav}>
-          <SectionNav left="Up Next" right={`${next.year}`} />
+          <SectionNav left="Up Next" right="More Work" />
         </div>
 
-        <Link href={`/work/${next.slug}`}>
+        <div className={styles.nextBody}>
           <Copy>
-            <h1>
-              {next.shortName}
-              <Callout
-                className={styles.callout}
-                label="Next project"
-                rotation={-12}
-                top="0em"
-                left="0.25em"
-                variant={2}
-              />
-            </h1>
+            <h3 className={styles.nextTitle}>Keep Exploring</h3>
           </Copy>
-        </Link>
+
+          <ul className={styles.nextGrid}>
+            {others.map((item, i) => (
+              <li key={item.slug}>
+                <Link
+                  href={`/work/${item.slug}`}
+                  className={styles.nextCard}
+                  style={{ "--accent": item.hoverColor || item.color }}
+                >
+                  <div className={styles.nextThumb}>
+                    <img src={item.thumbnail} alt={item.name} loading="lazy" />
+                    {i === 0 && (
+                      <span className={styles.nextBadge}>Next project</span>
+                    )}
+                  </div>
+                  <div className={styles.nextMeta}>
+                    <p className="mono sm">
+                      no.{String(item.no).padStart(2, "0")}
+                    </p>
+                    <p className="mono sm">{item.year}</p>
+                  </div>
+                  <p className={styles.nextName}>{item.name}</p>
+                  <p className={`mono sm ${styles.nextTags}`}>
+                    {item.tags.join(" · ")}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className={styles.nextFooter}>
           <SectionFooter
             left={<Link href="/work">Back To All Work</Link>}
-            right={next.tags.join(" / ")}
+            right={`${others.length + 1} Projects`}
           />
         </div>
       </section>

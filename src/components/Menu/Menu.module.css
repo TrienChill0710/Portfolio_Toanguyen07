@@ -47,6 +47,14 @@
   color: var(--base-100);
   line-height: 1;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 1.75rem;
+  width: auto;
+  display: block;
 }
 
 .desktopLeft {

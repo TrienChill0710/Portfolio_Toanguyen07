@@ -228,8 +228,8 @@ export default function Menu() {
       <div className={`container ${styles.navInner}`}>
         <div className={styles.menuShell}>
           <div className={`${styles.bar} ${isOpen ? styles.barOpen : ""}`}>
-            <Link href="/" className={styles.logo}>
-              TOAN
+            <Link href="/" className={styles.logo} aria-label="Toan">
+              <img src="/images/logo.png" alt="Toan" />
             </Link>
 
             <div className={styles.desktopLeft}>

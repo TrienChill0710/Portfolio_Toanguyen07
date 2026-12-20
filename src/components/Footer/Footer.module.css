@@ -94,6 +94,13 @@
   gap: 1.25rem;
 }
 
+.brandLogo {
+  height: clamp(4rem, 10vw, 9rem);
+  width: auto;
+  align-self: flex-start;
+  display: block;
+}
+
 .brand p {
   max-width: 24rem;
 }
@@ -152,8 +159,8 @@
     max-width: none;
   }
 
-  .brand h1 {
-    font-size: clamp(3.5rem, 18vw, 5.5rem);
+  .brandLogo {
+    height: clamp(3.5rem, 18vw, 5.5rem);
   }
 
   .columns {

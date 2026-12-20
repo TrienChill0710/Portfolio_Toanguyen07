@@ -11,6 +11,7 @@
 //   { type: "heading", text }
 //   { type: "list", items: [...] }
 //   { type: "image", src, alt, caption? }
+//   { type: "gallery", images: [{ src, alt }, ...] }  → images in one row
 //   { type: "quote", text, by }
 //   { type: "table", columns: [...], rows: [[...], ...] }
 
@@ -29,6 +30,10 @@ export const PROJECTS = [
     tools: ["Figma", "Notion"],
     color: "var(--base-400)",
     cover: img("printbase-pod-ai", "cover.jpg"),
+    // Shown on /work instead of the cover.
+    thumbnail: img("printbase-pod-ai", "thumbnail.jpg"),
+    // Sampled from the thumbnail; used as the hover fill on /work.
+    hoverColor: "#1b1176",
     summary:
       "An AI-powered campaign creation flow that lets print-on-demand sellers launch and test ideas in under an hour.",
     intro: [
@@ -122,6 +127,40 @@ export const PROJECTS = [
               "HMW simplify the configuration process for sellers and align it with their natural behavioral patterns?",
               "HMW leverage natural language prompting to align the configuration process with users' expectations of an AI-powered tool?",
             ],
+          },
+        ],
+      },
+      {
+        // Overview of the whole flow before the step-by-step detail.
+        type: "flow",
+        title: "Main Flow",
+        intro:
+          "From a single artwork to a live, personalizable campaign in five steps.",
+        steps: [
+          {
+            src: img("printbase-pod-ai", "flow-1.jpg"),
+            label: "Upload artwork",
+            text: "The seller uploads a design and AI scans it for parts buyers can personalize.",
+          },
+          {
+            src: img("printbase-pod-ai", "flow-2.jpg"),
+            label: "Describe idea",
+            text: "The seller picks what buyers can change, such as who appears and how many.",
+          },
+          {
+            src: img("printbase-pod-ai", "flow-3.jpg"),
+            label: "Create options",
+            text: "AI builds the option set, edited in a view that mirrors the storefront.",
+          },
+          {
+            src: img("printbase-pod-ai", "flow-4.jpg"),
+            label: "Review layout",
+            text: "The seller checks the AI-generated layout for every buyer choice.",
+          },
+          {
+            src: img("printbase-pod-ai", "flow-5.jpg"),
+            label: "Select product",
+            text: "The seller chooses products, variants and mockups, then launches.",
           },
         ],
       },
@@ -234,107 +273,6 @@ export const PROJECTS = [
   },
 
   {
-    slug: "iko-technical-service-website",
-    name: "Redesign IKO Technical Service Website",
-    shortName: "IKO Website",
-    year: 2025,
-    period: "Jun 2025 — Aug 2025",
-    role: "UI Designer, UX Designer",
-    company: "Vnext Software",
-    tags: ["Website", "SaaS", "UI/UX"],
-    tools: ["Figma", "Notion"],
-    color: "var(--base-800)",
-    cover: img("iko-technical-service-website", "cover.jpg"),
-    summary:
-      "A redesign of the IKO technical service website, from design system to final screens.",
-    intro: [
-      "A redesign of the IKO technical service website, covering the design system (typography, color, grid, icons and components), the problem statement, the design challenge and the final design.",
-    ],
-    sections: [
-      {
-        title: "Overview",
-        blocks: [
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "overview.jpg"),
-            alt: "IKO overview",
-          },
-        ],
-      },
-      {
-        title: "Design System",
-        blocks: [
-          { type: "heading", text: "Typography" },
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "typography.jpg"),
-            alt: "Typography",
-          },
-          { type: "heading", text: "Color" },
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "color.jpg"),
-            alt: "Color palette",
-          },
-          { type: "heading", text: "Grid" },
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "grid.png"),
-            alt: "Grid system",
-          },
-          { type: "heading", text: "Icons" },
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "icon.jpg"),
-            alt: "Icon set",
-          },
-          { type: "heading", text: "Components" },
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "components.jpg"),
-            alt: "Components",
-          },
-        ],
-      },
-      {
-        title: "Problem Statement",
-        blocks: [
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "problem.png"),
-            alt: "Problem statement",
-          },
-        ],
-      },
-      {
-        title: "Design Challenge",
-        blocks: [
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "challenge.jpg"),
-            alt: "Design challenge",
-          },
-        ],
-      },
-      {
-        title: "Final Design",
-        blocks: [
-          {
-            type: "image",
-            src: img("iko-technical-service-website", "final.png"),
-            alt: "Final design",
-          },
-        ],
-      },
-      {
-        type: "preview",
-        src: img("iko-technical-service-website", "thanks.jpg"),
-        alt: "Thank you",
-      },
-    ],
-  },
-
-  {
     slug: "tikop-goal-based-saving",
     name: "Tikop — Goal Based Saving",
     shortName: "Tikop",
@@ -346,6 +284,10 @@ export const PROJECTS = [
     tools: ["Figma", "Notion", "Maze"],
     color: "var(--base-600)",
     cover: img("tikop-goal-based-saving", "cover.jpg"),
+    // Shown on /work instead of the cover.
+    thumbnail: img("tikop-goal-based-saving", "thumbnail.jpg"),
+    // Sampled from the thumbnail's dark green circle; used as the hover fill on /work.
+    hoverColor: "#037426",
     summary:
       "Moving Tikop from traditional saving to goal-based saving, with challenges, streaks and rewards that build a saving habit.",
     intro: [
@@ -796,19 +738,120 @@ export const PROJECTS = [
             ],
           },
           {
-            type: "image",
-            src: img("tikop-goal-based-saving", "improve-2.png"),
-            alt: "Accumulated package not mentioned before",
+            // Phone screens side by side instead of stacked.
+            type: "gallery",
+            images: [
+              {
+                src: img("tikop-goal-based-saving", "improve-2.png"),
+                alt: "Accumulated package not mentioned before",
+              },
+              {
+                src: img("tikop-goal-based-saving", "improve-3.png"),
+                alt: "Unexpected badges",
+              },
+              {
+                src: img("tikop-goal-based-saving", "improve-4.png"),
+                alt: "Selecting multiple deposit dates",
+              },
+            ],
           },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "iko-technical-service-website",
+    name: "Redesign IKO Technical Service Website",
+    shortName: "IKO Website",
+    year: 2025,
+    period: "Jun 2025 — Aug 2025",
+    role: "UI Designer, UX Designer",
+    company: "Vnext Software",
+    tags: ["Website", "SaaS", "UI/UX"],
+    tools: ["Figma", "Notion"],
+    color: "var(--base-800)",
+    cover: img("iko-technical-service-website", "cover.jpg"),
+    // Sampled from the cover; used as the hover fill on /work.
+    hoverColor: "#1d7bbd",
+    summary:
+      "A redesign of the IKO technical service website, from design system to final screens.",
+    intro: [
+      "A redesign of the IKO technical service website, covering the design system (typography, color, grid, icons and components), the problem statement, the design challenge and the final design.",
+    ],
+    sections: [
+      {
+        title: "Overview",
+        blocks: [
           {
             type: "image",
-            src: img("tikop-goal-based-saving", "improve-3.png"),
-            alt: "Unexpected badges",
+            src: img("iko-technical-service-website", "overview.jpg"),
+            alt: "IKO overview",
           },
+        ],
+      },
+      {
+        title: "Design System",
+        blocks: [
+          { type: "heading", text: "Typography" },
           {
             type: "image",
-            src: img("tikop-goal-based-saving", "improve-4.png"),
-            alt: "Selecting multiple deposit dates",
+            src: img("iko-technical-service-website", "typography.jpg"),
+            alt: "Typography",
+          },
+          { type: "heading", text: "Color" },
+          {
+            type: "image",
+            src: img("iko-technical-service-website", "color.jpg"),
+            alt: "Color palette",
+          },
+          { type: "heading", text: "Grid" },
+          {
+            type: "image",
+            src: img("iko-technical-service-website", "grid.png"),
+            alt: "Grid system",
+          },
+          { type: "heading", text: "Icons" },
+          {
+            type: "image",
+            src: img("iko-technical-service-website", "icon.jpg"),
+            alt: "Icon set",
+          },
+          { type: "heading", text: "Components" },
+          {
+            type: "image",
+            src: img("iko-technical-service-website", "components.jpg"),
+            alt: "Components",
+          },
+        ],
+      },
+      {
+        title: "Problem Statement",
+        blocks: [
+          {
+            type: "image",
+            src: img("iko-technical-service-website", "problem.png"),
+            alt: "Problem statement",
+          },
+        ],
+      },
+      {
+        title: "Design Challenge",
+        blocks: [
+          {
+            type: "image",
+            src: img("iko-technical-service-website", "challenge.jpg"),
+            alt: "Design challenge",
+          },
+        ],
+      },
+      {
+        title: "Final Design",
+        blocks: [
+          {
+            type: "image",
+            src: img("iko-technical-service-website", "final.png"),
+            alt: "Final design",
           },
         ],
       },
@@ -827,6 +870,8 @@ export const PROJECTS = [
     tools: ["Figma", "Notion"],
     color: "var(--base-900)",
     cover: img("redesign-techcombank-app", "cover.jpg"),
+    // Sampled from the cover; used as the hover fill on /work.
+    hoverColor: "#dd4147",
     summary:
       "A redesign of a mobile banking app using Techcombank's brand elements.",
     intro: [
@@ -876,20 +921,26 @@ export const PROJECTS = [
           alt: "Techcombank redesign showcase",
         })),
       },
-      {
-        type: "preview",
-        src: img("redesign-techcombank-app", "slide-49.jpg"),
-        alt: "Techcombank redesign",
-      },
     ],
   },
 ];
 
 // The card image Notion shows in the "All projects" gallery is the cover.
-for (const project of PROJECTS) project.thumbnail = project.cover;
+for (const project of PROJECTS) project.thumbnail ||= project.cover;
 
 export function getProject(slug) {
   return PROJECTS.find((project) => project.slug === slug);
+}
+
+// Every other project, starting with the one after `slug` (wrapping round).
+export function getOtherProjects(slug) {
+  const index = PROJECTS.findIndex((project) => project.slug === slug);
+  return PROJECTS.map((_, i) => PROJECTS[(index + 1 + i) % PROJECTS.length])
+    .slice(0, PROJECTS.length - 1)
+    .map((project) => ({
+      ...project,
+      no: PROJECTS.indexOf(project) + 1,
+    }));
 }
 
 export function getNextProject(slug) {

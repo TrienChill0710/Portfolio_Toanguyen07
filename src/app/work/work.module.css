@@ -5,7 +5,48 @@
   color: var(--base-1000);
 }
 
-.intro,
+.intro {
+  position: relative;
+  width: 100%;
+  max-width: 2000px;
+  margin: 0 auto;
+  min-height: 80svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8rem 2.5rem 1.5rem;
+}
+
+.introNav {
+  position: absolute;
+  top: 5.5rem;
+  left: 0;
+  width: 100%;
+}
+
+.introBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.intro h1 {
+  position: relative;
+  width: fit-content;
+}
+
+.lead {
+  max-width: 36rem;
+  line-height: 1.35;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+}
+
 .outro {
   position: relative;
   width: 100%;
@@ -16,7 +57,6 @@
   overflow: hidden;
 }
 
-.intro h1,
 .outro h1 {
   position: relative;
   width: min(90%, 40rem);
@@ -45,5 +85,18 @@
 @media (max-width: 1000px) {
   .callout {
     display: none;
+  }
+
+  .intro {
+    min-height: 70svh;
+    padding: 7rem 1.25rem 1rem;
+  }
+
+  .introNav {
+    top: 4.5rem;
+  }
+
+  .introBody {
+    margin-bottom: 2.5rem;
   }
 }

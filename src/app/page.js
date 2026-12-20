@@ -1,7 +1,7 @@
 "use client";
 
 // Home = personal page:
-// SmudgeRevealer (eraser hero) → statement → AboutCopy → Contact.
+// SmudgeRevealer (eraser hero) → AboutCopy → statement → Contact.
 
 import SmudgeRevealer from "@/components/SmudgeRevealer/SmudgeRevealer";
 import Spotlight from "@/components/Spotlight/Spotlight";
@@ -20,6 +20,7 @@ export default function Home() {
         copy="I’m Toan Nguyen"
         subcopy="A perfection lover with a yearning for knowledge, always reach out for opportunities to improve myself and hone my skills."
       />
+      <AboutCopy />
       {/* No images → no pinned fly-in, just a plain statement section. */}
       <Spotlight
         images={[]}
@@ -28,7 +29,6 @@ export default function Home() {
         nav={["My Approach", "Center Stage"]}
         footer={["Keep Scrolling", "More Below"]}
       />
-      <AboutCopy />
       <ContactCards />
     </main>
   );

@@ -24,8 +24,7 @@ const CARDS = [
     index: "01",
     label: "Email",
     value: orSoon(CONTACT.email),
-    detailLabel: "For",
-    detail: "Roles & projects",
+    href: CONTACT.email ? `mailto:${CONTACT.email}` : "",
     note: "Product design roles, freelance projects, and collaborations.",
   },
   {
@@ -34,9 +33,10 @@ const CARDS = [
     frontAlt: "Contact card",
     index: "02",
     label: "LinkedIn",
-    value: orSoon(CONTACT.linkedin),
-    detailLabel: "Role",
-    detail: PROFILE.role,
+    value: CONTACT.linkedin
+      ? CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
+      : "Coming soon",
+    href: CONTACT.linkedin,
     note: "Work history and recommendations.",
   },
   {
@@ -44,27 +44,15 @@ const CARDS = [
     frontSrc: "/images/contact/card_front.png",
     frontAlt: "Contact card",
     index: "03",
-    label: "Based In",
-    value: PROFILE.location,
-    detailLabel: "Time Zone",
-    detail: "GMT+7",
-    note: "Working from Vietnam.",
-  },
-  {
-    id: "contact-card-4",
-    frontSrc: "/images/contact/card_front.png",
-    frontAlt: "Contact card",
-    index: "04",
     label: "Phone",
     value: orSoon(CONTACT.phone),
-    detailLabel: "Hours",
-    detail: "Weekdays (GMT+7)",
+    href: CONTACT.phone ? `tel:${CONTACT.phone}` : "",
     note: "Best for time-sensitive calls.",
   },
 ];
 
-const POSITIONS = [20, 40, 60, 80];
-const ROTATIONS = [-12, -6, 6, 12];
+const POSITIONS = [25, 50, 75];
+const ROTATIONS = [-10, 0, 10];
 
 export default function ContactCards() {
   const containerRef = useRef(null);
@@ -262,11 +250,21 @@ export default function ContactCards() {
                   <div className={styles.backInfo}>
                     <div className={styles.backBlock}>
                       <p className="mono sm">{card.label}</p>
-                      <p className="md">{card.value}</p>
-                    </div>
-                    <div className={styles.backBlock}>
-                      <p className="mono sm">{card.detailLabel}</p>
-                      <p>{card.detail}</p>
+                      <p className={`md ${styles.value}`}>
+                        {card.href ? (
+                          <a
+                            href={card.href}
+                            target={
+                              card.href.startsWith("http") ? "_blank" : undefined
+                            }
+                            rel="noopener noreferrer"
+                          >
+                            {card.value}
+                          </a>
+                        ) : (
+                          card.value
+                        )}
+                      </p>
                     </div>
                     <p className="sm">{card.note}</p>
                   </div>
