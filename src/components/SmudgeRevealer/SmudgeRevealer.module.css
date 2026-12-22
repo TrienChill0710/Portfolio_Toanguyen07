@@ -117,6 +117,11 @@
 }
 
 @media (max-width: 1000px) {
+  /* Vertical swipes scroll; horizontal swipes are handled as rubbing. */
+  .hero {
+    touch-action: pan-y;
+  }
+
   .footerInner {
     padding: 1.5rem;
   }

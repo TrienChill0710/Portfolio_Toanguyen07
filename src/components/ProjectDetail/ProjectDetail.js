@@ -24,23 +24,48 @@ function isPhoneShot(img) {
   );
 }
 
+// Cut-out images (transparent corner, e.g. phone mockups) must not get a
+// card frame: it would draw a box around empty space.
+function isCutout(img) {
+  if (!/\.png$/i.test(img.currentSrc || img.src)) return false;
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, 4, 4, 0, 0, 1, 1);
+    return ctx.getImageData(0, 0, 1, 1).data[3] < 50;
+  } catch {
+    return false;
+  }
+}
+
 function Figure({ src, alt }) {
   const imgRef = useRef(null);
   const [phone, setPhone] = useState(false);
+  const [cutout, setCutout] = useState(false);
+
+  const measure = (img) => {
+    setPhone(isPhoneShot(img));
+    setCutout(isCutout(img));
+  };
 
   useEffect(() => {
     const img = imgRef.current;
-    if (img && img.complete) setPhone(isPhoneShot(img));
+    if (img && img.complete && img.naturalWidth) measure(img);
   }, [src]);
 
   return (
-    <figure className={`${styles.figure} ${phone ? styles.figurePhone : ""}`}>
+    <figure
+      className={`${styles.figure} ${phone ? styles.figurePhone : ""} ${
+        cutout ? styles.figureCutout : ""
+      }`}
+    >
       <img
         ref={imgRef}
         src={src}
         alt={alt || ""}
         loading="lazy"
-        onLoad={(e) => setPhone(isPhoneShot(e.currentTarget))}
+        onLoad={(e) => measure(e.currentTarget)}
       />
     </figure>
   );
@@ -87,6 +112,41 @@ function Block({ block }) {
 
     case "image":
       return <Figure src={block.src} alt={block.alt} />;
+
+    case "sequence":
+      return (
+        <ol className={styles.sequence}>
+          {block.images.map((image, i) => (
+            <li key={image.src} className={styles.sequenceItem}>
+              {i > 0 && (
+                <svg
+                  className={styles.sequenceArrow}
+                  viewBox="0 0 24 56"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 0v38"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeDasharray="1 8"
+                    fill="none"
+                  />
+                  <path
+                    d="M3 38l9 12 9-12"
+                    stroke="currentColor"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              )}
+              <Figure src={image.src} alt={image.alt} />
+            </li>
+          ))}
+        </ol>
+      );
 
     case "gallery":
       return (

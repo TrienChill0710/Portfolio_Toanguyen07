@@ -82,11 +82,37 @@ export default function SmudgeRevealer({
         onPointerMove(point.x, point.y);
       };
 
+      // Touch: lock each gesture to one intent. Mostly-horizontal = rub
+      // (page holds still); mostly-vertical = normal scroll (no smudge).
+      // Without this the smooth scroller moved the page under the finger
+      // while rubbing, so the whole block jittered up and down.
+      const touch = { startX: 0, startY: 0, mode: null };
+
+      const onTouchStart = (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        touch.startX = t.clientX;
+        touch.startY = t.clientY;
+        touch.mode = null;
+        // New finger position: start the trail here, not from the last one.
+        hasStarted = false;
+      };
+
       const onTouchMove = (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+
+        if (!touch.mode) {
+          const dx = Math.abs(t.clientX - touch.startX);
+          const dy = Math.abs(t.clientY - touch.startY);
+          if (Math.max(dx, dy) < 6) return;
+          touch.mode = dx > dy ? "rub" : "scroll";
+        }
+        if (touch.mode !== "rub") return;
+
         e.preventDefault();
-        const touch = e.touches[0];
-        if (!touch) return;
-        const point = getLocalPoint(touch.clientX, touch.clientY);
+        e.stopPropagation();
+        const point = getLocalPoint(t.clientX, t.clientY);
         onPointerMove(point.x, point.y);
       };
 
@@ -161,7 +187,7 @@ export default function SmudgeRevealer({
 
       matchSvgSize();
       section.addEventListener("mousemove", onMouseMove);
-      section.addEventListener("touchstart", onTouchMove, { passive: false });
+      section.addEventListener("touchstart", onTouchStart, { passive: true });
       section.addEventListener("touchmove", onTouchMove, { passive: false });
       window.addEventListener("resize", matchSvgSize);
       rafId = requestAnimationFrame(update);
@@ -169,7 +195,7 @@ export default function SmudgeRevealer({
       return () => {
         cancelAnimationFrame(rafId);
         section.removeEventListener("mousemove", onMouseMove);
-        section.removeEventListener("touchstart", onTouchMove);
+        section.removeEventListener("touchstart", onTouchStart);
         section.removeEventListener("touchmove", onTouchMove);
         window.removeEventListener("resize", matchSvgSize);
         timelines.forEach((timeline) => timeline.kill());

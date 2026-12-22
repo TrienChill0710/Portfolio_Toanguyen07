@@ -173,9 +173,12 @@ export const PROJECTS = [
             text: "The split-screen layout features a left panel for configuration and a right live preview that mimics the actual storefront to show the direct outcome of every action.",
           },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "step-1.png"),
-            alt: "Step 1 — Upload artwork",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "step-1-1.jpg"), alt: "Step 1 — Upload artwork (1/3)" },
+              { src: img("printbase-pod-ai", "step-1-2.jpg"), alt: "Step 1 — Upload artwork (2/3)" },
+              { src: img("printbase-pod-ai", "step-1-3.jpg"), alt: "Step 1 — Upload artwork (3/3)" },
+            ],
           },
           { type: "heading", text: "Step 2: Describe idea" },
           {
@@ -187,9 +190,12 @@ export const PROJECTS = [
             text: "Sellers choose between 'Details only' and 'Count and details' to match their intent for buyer options, verified instantly through the storefront preview.",
           },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "step-2.png"),
-            alt: "Step 2 — Describe idea",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "step-2-1.jpg"), alt: "Step 2 — Describe idea (1/3)" },
+              { src: img("printbase-pod-ai", "step-2-2.jpg"), alt: "Step 2 — Describe idea (2/3)" },
+              { src: img("printbase-pod-ai", "step-2-3.jpg"), alt: "Step 2 — Describe idea (3/3)" },
+            ],
           },
           { type: "heading", text: "Step 3: Create option" },
           {
@@ -201,9 +207,11 @@ export const PROJECTS = [
             text: "Sellers can switch to the Preview tab to test the buyer experience in real time, making it easy to verify settings and finalize campaigns faster.",
           },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "step-3.png"),
-            alt: "Step 3 — Create option",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "step-3-1.jpg"), alt: "Step 3 — Create option (1/2)" },
+              { src: img("printbase-pod-ai", "step-3-2.jpg"), alt: "Step 3 — Create option (2/2)" },
+            ],
           },
           { type: "heading", text: "Step 4: Review layout" },
           {
@@ -211,9 +219,12 @@ export const PROJECTS = [
             text: "This interactive simulation replicates the storefront, helping sellers easily understand the relationship between their customization rules and the various AI-generated layouts.",
           },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "step-4.png"),
-            alt: "Step 4 — Review layout",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "step-4-1.jpg"), alt: "Step 4 — Review layout (1/3)" },
+              { src: img("printbase-pod-ai", "step-4-2.jpg"), alt: "Step 4 — Review layout (2/3)" },
+              { src: img("printbase-pod-ai", "step-4-3.jpg"), alt: "Step 4 — Review layout (3/3)" },
+            ],
           },
           { type: "heading", text: "Step 5: Select product" },
           {
@@ -221,9 +232,11 @@ export const PROJECTS = [
             text: "Sellers can easily configure product variants (colors, sizes), select print sides, and organize mockup display orders using a simple drag-and-drop interface.",
           },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "step-5.png"),
-            alt: "Step 5 — Select product",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "step-5-1.jpg"), alt: "Step 5 — Select product (1/2)" },
+              { src: img("printbase-pod-ai", "step-5-2.jpg"), alt: "Step 5 — Select product (2/2)" },
+            ],
           },
         ],
       },
@@ -236,15 +249,21 @@ export const PROJECTS = [
           },
           { type: "heading", text: "Edit title" },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "edit-title.png"),
-            alt: "Edit option title inline",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "edit-title-1.jpg"), alt: "Edit option title inline (1/3)" },
+              { src: img("printbase-pod-ai", "edit-title-2.jpg"), alt: "Edit option title inline (2/3)" },
+              { src: img("printbase-pod-ai", "edit-title-3.jpg"), alt: "Edit option title inline (3/3)" },
+            ],
           },
           { type: "heading", text: "Edit value list" },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "edit-values.png"),
-            alt: "Edit value list inline",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "edit-values-1.jpg"), alt: "Edit value list inline (1/3)" },
+              { src: img("printbase-pod-ai", "edit-values-2.jpg"), alt: "Edit value list inline (2/3)" },
+              { src: img("printbase-pod-ai", "edit-values-3.jpg"), alt: "Edit value list inline (3/3)" },
+            ],
           },
         ],
       },
@@ -257,15 +276,24 @@ export const PROJECTS = [
           },
           { type: "heading", text: "Change option type" },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "prompt-type.png"),
-            alt: "Change option type with a prompt",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "prompt-type-1.jpg"), alt: "Change option type with a prompt (1/5)" },
+              { src: img("printbase-pod-ai", "prompt-type-2.jpg"), alt: "Change option type with a prompt (2/5)" },
+              { src: img("printbase-pod-ai", "prompt-type-3.jpg"), alt: "Change option type with a prompt (3/5)" },
+              { src: img("printbase-pod-ai", "prompt-type-4.jpg"), alt: "Change option type with a prompt (4/5)" },
+              { src: img("printbase-pod-ai", "prompt-type-5.jpg"), alt: "Change option type with a prompt (5/5)" },
+            ],
           },
           { type: "heading", text: "Edit layout" },
           {
-            type: "image",
-            src: img("printbase-pod-ai", "prompt-layout.png"),
-            alt: "Edit layout with a prompt",
+            type: "sequence",
+            images: [
+              { src: img("printbase-pod-ai", "prompt-layout-1.jpg"), alt: "Edit layout with a prompt (1/4)" },
+              { src: img("printbase-pod-ai", "prompt-layout-2.jpg"), alt: "Edit layout with a prompt (2/4)" },
+              { src: img("printbase-pod-ai", "prompt-layout-3.jpg"), alt: "Edit layout with a prompt (3/4)" },
+              { src: img("printbase-pod-ai", "prompt-layout-4.jpg"), alt: "Edit layout with a prompt (4/4)" },
+            ],
           },
         ],
       },

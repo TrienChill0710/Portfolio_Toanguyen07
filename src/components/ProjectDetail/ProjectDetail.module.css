@@ -40,7 +40,28 @@
 }
 
 .pageTitle h3 {
-  width: 75%;
+  /* Full column width and a smaller cap: long names (Techcombank, IKO)
+     were clipped at the right edge or pushed up under the menu. */
+  width: 100%;
+  /* Never wider than the column: the longest word (TECHCOMBANK) is ~4.1em
+     wide, so cap the size at a fraction of the column's own width. */
+  font-size: min(clamp(3rem, 5.6vw, 6.5rem), 20cqi);
+  overflow-wrap: anywhere;
+}
+
+.heroContent {
+  container-type: inline-size;
+}
+
+/* Grow instead of overflowing up under the fixed menu when the title
+   runs to several lines on a short screen. */
+.hero {
+  height: auto;
+  min-height: 100svh;
+}
+
+.heroContent {
+  padding-top: 8rem;
 }
 
 .row {
@@ -266,6 +287,16 @@
   height: auto;
   object-fit: contain;
   border-radius: 0.4rem;
+  /* Many slides have a light grey/white canvas that melts into the cream
+     page: a hairline edge and soft shadow lift them off as cards. */
+  box-shadow:
+    0 0 0 1px rgba(15, 15, 15, 0.08),
+    0 1.25rem 2.5rem -1.5rem rgba(15, 15, 15, 0.35);
+}
+
+.figureCutout img {
+  box-shadow: none;
+  border-radius: 0;
 }
 
 /* Phone screenshots only: cap the height and centre them. */
@@ -273,6 +304,29 @@
   width: auto;
   max-width: 100%;
   max-height: min(70svh, 44rem);
+}
+
+/* Screens that follow one another: separate cards joined by an arrow. */
+.sequence {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.sequenceItem .figure {
+  margin-bottom: 0;
+}
+
+.sequenceArrow {
+  display: block;
+  width: 1.75rem;
+  height: 3.5rem;
+  margin: 0.75rem auto;
+  color: #5b6cf2;
+}
+
+.sequenceItem:last-child .figure {
+  margin-bottom: 0;
 }
 
 .gallery {
@@ -471,8 +525,23 @@
 }
 
 @media (max-width: 1000px) {
+  /* Stack text over the thumbnail at their natural heights instead of
+     two full screens, so the image isn't floating in empty colour. */
+  .hero {
+    height: auto;
+  }
+
+  .hero .col {
+    flex: none;
+  }
+
+  .heroContent {
+    padding: 7rem 1.25rem 1rem;
+  }
+
   .heroImg {
-    padding: 2rem 1.25rem;
+    height: auto;
+    padding: 1.5rem 1.5rem 3rem;
   }
 
   .infoInner .col:first-child {
@@ -483,6 +552,23 @@
 
   .infoInner .col:first-child h3 {
     position: static;
+  }
+
+  /* Three narrow columns on a phone: tighter type so cells don't turn
+     into one-word-per-line towers. */
+  .table th,
+  .table td {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+  }
+
+  .table td,
+  .table td p {
+    font-size: 0.95rem !important;
+    line-height: 1.45;
+  }
+
+  .gallery {
+    gap: 0.75rem;
   }
 
   .callout {

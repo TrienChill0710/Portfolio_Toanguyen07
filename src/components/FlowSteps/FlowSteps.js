@@ -23,7 +23,9 @@ export default function FlowSteps({ title, intro, steps }) {
   const triggerRef = useRef(null);
   const fillRef = useRef(null);
   const [active, setActive] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  // null until measured: the pin must never be created before we know the
+  // viewport, or on phones it leaves a tall empty pin-spacer behind.
+  const [isMobile, setIsMobile] = useState(null);
 
   const lenis = useLenis(() => {
     ScrollTrigger.update();
@@ -38,7 +40,7 @@ export default function FlowSteps({ title, intro, steps }) {
 
   useGSAP(
     () => {
-      if (isMobile) return;
+      if (isMobile !== false) return;
       const section = sectionRef.current;
       if (!section) return;
 

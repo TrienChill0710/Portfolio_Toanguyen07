@@ -89,7 +89,20 @@ export default function Copy({
         tl.play();
       };
 
-      document.fonts.ready.then(() => {
+      // SCHABO comes from an external stylesheet, so fonts.ready can resolve
+      // before it is even requested. Splitting with the fallback face fixes
+      // line breaks for narrower glyphs; when SCHABO arrives the lines get
+      // wider and their masks clip the text. Wait for it explicitly (with a
+      // timeout so a slow CDN never leaves text hidden).
+      const fontsLoaded = Promise.race([
+        Promise.all([
+          document.fonts.load('400 1em "SCHABO"'),
+          document.fonts.ready,
+        ]),
+        new Promise((resolve) => setTimeout(resolve, 3000)),
+      ]).catch(() => {});
+
+      fontsLoaded.then(() => {
         if (cancelled || !containerRef.current) return;
 
         const elements = getElements();

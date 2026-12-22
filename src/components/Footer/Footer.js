@@ -167,7 +167,10 @@ export default function Footer() {
         ];
         Matter.World.add(engine.world, walls);
 
-        const objects = container.querySelectorAll(`.${styles.object}`);
+        // Pills hidden by CSS (fewer on phones) get no physics body.
+        const objects = [
+          ...container.querySelectorAll(`.${styles.object}`),
+        ].filter((obj) => obj.offsetParent !== null);
         objects.forEach((obj, index) => {
           const objRect = obj.getBoundingClientRect();
           const startX =

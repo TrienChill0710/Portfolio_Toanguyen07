@@ -177,7 +177,16 @@
   }
 
   .object p {
-    font-size: 1.25rem;
+    font-size: 1rem;
+  }
+
+  /* A phone footer is about one screen tall: 25 pills bury the text.
+     Show a mix of 12 (every other keyword plus "AI Agents", so UX, UI,
+     systems and AI all stay represented). */
+  .object:nth-child(even):not(:nth-child(22)),
+  .object:nth-child(23),
+  .object:nth-child(25) {
+    display: none;
   }
 
   .bottom {

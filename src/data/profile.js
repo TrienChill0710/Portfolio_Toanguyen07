@@ -11,7 +11,7 @@ export const PROFILE = {
   intro:
     "Hey there! I'm a Vietnamese-born designer who lives a freestyle life and is passionate about digital product design.",
   story:
-    "With 3 years of hands-on experience in digital products, my goal is to deliver user-friendly, intuitive, and engaging interfaces.",
+    "With over 4 years of hands-on experience in digital products, my goal is to deliver user-friendly, intuitive, and engaging interfaces.",
   portrait: "/images/about/portrait.jpg",
 };
 

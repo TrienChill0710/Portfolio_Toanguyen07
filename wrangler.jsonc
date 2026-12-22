@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "toannguyen-portfolio",
+  "compatibility_date": "2026-12-01",
+  // Static site exported by `npm run build:static`.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  // Serve only on the real domain (no *.workers.dev address).
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "toannguyendesign.cv", "custom_domain": true },
+    { "pattern": "www.toannguyendesign.cv", "custom_domain": true }
+  ]
+}
