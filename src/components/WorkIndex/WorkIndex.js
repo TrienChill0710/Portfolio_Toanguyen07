@@ -7,11 +7,13 @@ import styles from "./WorkIndex.module.css";
 const pad = (n) => String(n).padStart(2, "0");
 
 // Numbered project index: no. · title + summary · tags · year · cover.
-export default function WorkIndex() {
+// `filled` paints every row in its project colour (cream text, framed
+// tilted cover); otherwise rows only fill on hover.
+export default function WorkIndex({ projects = PROJECTS, filled = false }) {
   return (
-    <section className={styles.index}>
+    <section className={`${styles.index} ${filled ? styles.filled : ""}`}>
       <ul className={styles.list}>
-        {PROJECTS.map((project, i) => (
+        {projects.map((project, i) => (
           <li key={project.slug}>
             <Link
               href={`/work/${project.slug}`}

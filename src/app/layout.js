@@ -26,10 +26,14 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  // suppressHydrationWarning: Lenis adds "lenis" classes to <html> at
+  // runtime, so after a hot reload the server's className no longer matches.
+  // Only silences this one element's attributes, not its children.
   return (
     <html
       lang="en"
       className={`${hostGrotesk.variable} ${dmMono.variable} ${shadowsIntoLight.variable}`}
+      suppressHydrationWarning
     >
       <body>
         <ClientLayout>{children}</ClientLayout>

@@ -1,0 +1,120 @@
+.deck {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--base-1000);
+  color: var(--base-100);
+}
+
+.sectionNav,
+.sectionFooter {
+  position: absolute;
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  pointer-events: none;
+}
+
+.sectionNav {
+  top: 0;
+}
+
+.sectionFooter {
+  bottom: 0;
+}
+
+/* All cards share one slot: 78vw × 47.5vh, top edge at 23.5vh, centred
+   with left/right + margin auto (never a transform — GSAP owns transform). */
+.card {
+  position: absolute;
+  top: 23.5vh;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 78vw;
+  height: 47.5vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.85rem;
+  border-radius: 1rem;
+  background-color: var(--card);
+  /* hairline in a lighter tint of the card colour */
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+    0 2rem 4rem -1.5rem rgba(0, 0, 0, 0.65);
+  color: var(--base-100);
+  text-decoration: none;
+  will-change: transform;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 1.5rem;
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  gap: 3rem;
+  font-family: var(--font-dm-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(3rem, 6.5vw, 7.5rem);
+  line-height: 0.85;
+}
+
+.media {
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.card:hover .media img {
+  transform: scale(1.04);
+}
+
+@media (max-width: 1000px) {
+  /* Phones: taller slot, still centred without transforms. */
+  .card {
+    top: 19vh;
+    width: 88vw;
+    height: 62vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 0.65rem;
+  }
+
+  .media {
+    order: -1;
+  }
+
+  .info {
+    gap: 1rem;
+    padding: 0.75rem 0.5rem 0.5rem;
+  }
+
+  .label {
+    gap: 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+}

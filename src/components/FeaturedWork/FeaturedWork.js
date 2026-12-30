@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
 import SectionNav from "@/components/SectionNav/SectionNav";
 import SectionFooter from "@/components/SectionFooter/SectionFooter";
-import { PROJECTS as ALL_PROJECTS } from "@/data/projects";
+import { FEATURED as ALL_PROJECTS } from "@/data/projects";
 import styles from "./FeaturedWork.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -19,7 +19,7 @@ const CARD_SCALE_STEP = 0.075;
 const PROJECTS = ALL_PROJECTS.map((project) => ({
   slug: project.slug,
   name: project.name,
-  description: project.summary,
+  description: project.tagline || project.summary,
   tags: project.tags,
   image: project.cover,
   color: project.color,
@@ -54,7 +54,8 @@ export default function FeaturedWork() {
       ScrollTrigger.create({
         trigger: section,
         start: "top top",
-        end: () => `+=${window.innerHeight * 4}`,
+        // One screen of scroll per card (the template's 4 cards = 4 screens).
+        end: () => `+=${window.innerHeight * totalCards}`,
         pin: true,
         pinSpacing: true,
         scrub: 1,
@@ -96,7 +97,7 @@ export default function FeaturedWork() {
   );
 
   return (
-    <section className={styles.stickyCards} ref={sectionRef}>
+    <section className={styles.stickyCards} ref={sectionRef} id="work">
       <div className={styles.sectionNav}>
         <SectionNav left="Selected Work" right={`${String(PROJECTS.length).padStart(2, "0")} / Projects`} />
       </div>

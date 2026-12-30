@@ -39,7 +39,7 @@ function isCutout(img) {
   }
 }
 
-function Figure({ src, alt }) {
+function Figure({ src, alt, maxWidth }) {
   const imgRef = useRef(null);
   const [phone, setPhone] = useState(false);
   const [cutout, setCutout] = useState(false);
@@ -64,8 +64,39 @@ function Figure({ src, alt }) {
         ref={imgRef}
         src={src}
         alt={alt || ""}
+        style={maxWidth ? { maxWidth } : undefined}
         loading="lazy"
         onLoad={(e) => measure(e.currentTarget)}
+      />
+    </figure>
+  );
+}
+
+// A module screenshot. Until the file exists in public/, show a dashed slot
+// naming the file to add, so dropping the image in is all it takes.
+function ModuleShot({ item }) {
+  const [missing, setMissing] = useState(!item.src);
+  const ref = useRef(null);
+  // The image may have failed before hydration, when onError wasn't attached.
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) setMissing(true);
+  }, []);
+  if (missing) {
+    return (
+      <div className={styles.shotSlot}>
+        <p className="mono sm">Screenshot · {item.src?.split("/").pop() || "—"}</p>
+      </div>
+    );
+  }
+  return (
+    <figure className={styles.shot}>
+      <img
+        ref={ref}
+        src={item.src}
+        alt={item.name}
+        loading="lazy"
+        onError={() => setMissing(true)}
       />
     </figure>
   );
@@ -111,7 +142,120 @@ function Block({ block }) {
       );
 
     case "image":
-      return <Figure src={block.src} alt={block.alt} />;
+      return <Figure src={block.src} alt={block.alt} maxWidth={block.maxWidth} />;
+
+    // 01. 02. 03. — numbered points, each optionally with a screenshot.
+    case "numbered":
+      return (
+        <ol className={styles.numbered}>
+          {block.items.map((item, i) => (
+            <li key={item.title} className={styles.numberedItem}>
+              <p className={`mono sm ${styles.numberedNo}`}>
+                {String(i + 1).padStart(2, "0")}.
+              </p>
+              <div className={styles.numberedBody}>
+                <p className={styles.numberedTitle}>{item.title}</p>
+                {item.text && <p>{item.text}</p>}
+                {item.src && <Figure src={item.src} alt={item.title} />}
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+
+    // My role: a process, phase label + step + who it was reviewed with.
+    case "steps":
+      return (
+        <ol className={styles.steps}>
+          {block.items.map((item, i) => (
+            <li key={item.title} className={styles.step}>
+              <div className={styles.stepHead}>
+                <p className="mono sm">{String(i + 1).padStart(2, "0")}</p>
+                <p className={`mono sm ${styles.stepPhase}`}>{item.phase}</p>
+              </div>
+              <p className={styles.numberedTitle}>{item.title}</p>
+              <p>{item.text}</p>
+              {item.with && (
+                <ul className={styles.chips}>
+                  {item.with.map((who) => (
+                    <li key={who} className="mono sm">
+                      {who}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      );
+
+    // Platform map / showcase. `highlight` items (the USP) get a large
+    // accent card; the rest sit in a grid. With `showImages`, every card
+    // shows its screen, or a dashed "add screenshot" slot until it exists.
+    case "modules": {
+      const lead = block.items.filter((item) => item.highlight);
+      const rest = block.items.filter((item) => !item.highlight);
+      const card = (item) => (
+        <li
+          key={item.name}
+          className={`${styles.module} ${item.highlight ? styles.moduleLead : ""}`}
+        >
+          {block.showImages && <ModuleShot item={item} />}
+          {item.label && (
+            <p className={`mono sm ${styles.moduleLabel}`}>{item.label}</p>
+          )}
+          <p className={styles.moduleName}>{item.name}</p>
+          {item.text && <p className={styles.moduleText}>{item.text}</p>}
+        </li>
+      );
+      return (
+        <div className={styles.modules}>
+          {lead.length > 0 && (
+            <ul className={styles.moduleLeadGrid}>{lead.map(card)}</ul>
+          )}
+          {block.restTitle && rest.length > 0 && (
+            <p className={`mono sm ${styles.moduleGroup}`}>{block.restTitle}</p>
+          )}
+          {rest.length > 0 && (
+            <ul
+              className={`${styles.moduleGrid} ${block.showImages ? styles.moduleGridShots : ""}`}
+            >
+              {rest.map(card)}
+            </ul>
+          )}
+        </div>
+      );
+    }
+
+    // Process timeline: phases left → right on one line, each with how long
+    // it took and what it produced. Empty fields show a dash to fill later.
+    case "timeline":
+      return (
+        <ol
+          className={styles.timeline}
+          style={{ "--cols": block.items.length }}
+        >
+          {block.items.map((item, i) => (
+            <li key={item.phase} className={styles.timelineItem}>
+              <span className={styles.timelineDot} aria-hidden="true" />
+              <p className={`mono sm ${styles.timelineNo}`}>
+                {String(i + 1).padStart(2, "0")} · {item.duration || "—"}
+              </p>
+              <p className={styles.timelinePhase}>{item.phase}</p>
+              <p className={styles.timelineOutput}>{item.output || "—"}</p>
+            </li>
+          ))}
+        </ol>
+      );
+
+    // Local-draft reminder: content you still have to write yourself.
+    case "todo":
+      return (
+        <div className={styles.todo}>
+          <p className="mono sm">✎ TODO</p>
+          <p>{block.text}</p>
+        </div>
+      );
 
     case "sequence":
       return (
@@ -193,6 +337,68 @@ function Block({ block }) {
   }
 }
 
+const DECISION_ROWS = [
+  ["tension", "The tension"],
+  ["decision", "The decision"],
+  ["why", "Why"],
+  ["principle", "Core principle"],
+  ["tradeoff", "Trade-off"],
+  ["evidence", "Evidence"],
+];
+
+// Key decisions: a jump bar, then one block per decision that always reads
+// Tension → Decision → Why → Principle → Trade-off → Evidence.
+function DecisionsSection({ title, items }) {
+  return (
+    <section className={styles.decisions}>
+      <div className={`container ${styles.decisionsHead}`}>
+        <Copy>
+          <h3>{title}</h3>
+        </Copy>
+        <nav className={styles.jump} aria-label="Jump to decision">
+          {items.map((item, i) => (
+            <a key={item.id} href={`#${item.id}`} className={styles.jumpLink}>
+              <span className={styles.jumpNo}>
+                Decision {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className={styles.jumpTitle}>{item.title}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      {items.map((item, i) => (
+        <article key={item.id} id={item.id} className={styles.decision}>
+          <div className={`container ${styles.infoInner}`}>
+            <div className={styles.col}>
+              <div className={styles.decisionLabel}>
+                <p className="mono sm">
+                  Decision {String(i + 1).padStart(2, "0")}
+                </p>
+                <Copy>
+                  <h3>{item.title}</h3>
+                </Copy>
+              </div>
+            </div>
+            <div className={styles.col}>
+              {DECISION_ROWS.filter(([key]) => item[key]).map(([key, label]) => (
+                <div key={key} className={styles.decisionRow}>
+                  <p className={`mono sm ${styles.rowLabel}`}>{label}</p>
+                  {key === "principle" ? (
+                    <p className={styles.principle}>{item.principle}</p>
+                  ) : (
+                    item[key].map((block, j) => <Block key={j} block={block} />)
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
+
 function InfoSection({ title, blocks, isLast }) {
   return (
     <section
@@ -224,6 +430,7 @@ export default function ProjectDetail({ slug }) {
     ...project.sections,
   ];
   const lastInfoIndex = sections.findLastIndex((s) => !s.type);
+  const lead = project.tagline || project.summary;
 
   return (
     <main className={styles.page}>
@@ -245,6 +452,19 @@ export default function ProjectDetail({ slug }) {
               <Copy animateOnScroll={false} delay={1.125}>
                 <h3>{project.name}</h3>
               </Copy>
+              <Copy animateOnScroll={false} delay={1.2}>
+                <p className={`md ${styles.tagline}`}>{lead}</p>
+              </Copy>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mono sm ${styles.live}`}
+                >
+                  Live product ↗
+                </a>
+              )}
             </div>
 
             <div className={styles.row}>
@@ -269,7 +489,7 @@ export default function ProjectDetail({ slug }) {
             <div className={styles.row}>
               <div className={styles.subCol}>
                 <Copy animateOnScroll={false} delay={1.35}>
-                  <p className="mono sm">Context</p>
+                  <p className="mono sm">Company</p>
                 </Copy>
                 <Copy animateOnScroll={false} delay={1.4}>
                   <p className="lg">{project.company}</p>
@@ -295,8 +515,11 @@ export default function ProjectDetail({ slug }) {
                 </Copy>
               </div>
               <div className={styles.subCol}>
+                <Copy animateOnScroll={false} delay={1.45}>
+                  <p className="mono sm">Industry</p>
+                </Copy>
                 <Copy animateOnScroll={false} delay={1.5}>
-                  <p>{project.summary}</p>
+                  <p className="lg">{project.industry || project.tags[0]}</p>
                 </Copy>
               </div>
             </div>
@@ -311,6 +534,12 @@ export default function ProjectDetail({ slug }) {
             title={section.title}
             intro={section.intro}
             steps={section.steps}
+          />
+        ) : section.type === "decisions" ? (
+          <DecisionsSection
+            key={i}
+            title={section.title}
+            items={section.items}
           />
         ) : section.type === "preview" ? (
           <section
@@ -333,12 +562,12 @@ export default function ProjectDetail({ slug }) {
 
       <section className={styles.next}>
         <div className={styles.nextNav}>
-          <SectionNav left="Up Next" right="More Work" />
+          <SectionNav left="Up Next" right="Case Studies" />
         </div>
 
         <div className={styles.nextBody}>
           <Copy>
-            <h3 className={styles.nextTitle}>Keep Exploring</h3>
+            <h3 className={styles.nextTitle}>See More</h3>
           </Copy>
 
           <ul className={styles.nextGrid}>
@@ -373,8 +602,8 @@ export default function ProjectDetail({ slug }) {
 
         <div className={styles.nextFooter}>
           <SectionFooter
-            left={<Link href="/work">Back To All Work</Link>}
-            right={`${others.length + 1} Projects`}
+            left={<Link href="/#work">Back To Selected Work</Link>}
+            right={<Link href="/#contact">Contact</Link>}
           />
         </div>
       </section>

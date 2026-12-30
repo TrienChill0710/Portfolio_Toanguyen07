@@ -89,6 +89,9 @@ export default function CareersList({
   items = OPENINGS,
   heading = "Now Hiring Weirdos",
   id,
+  // compact: fits its content (no full-screen height), smaller type and
+  // taller rows, so the hover colour fills the whole row including the gap.
+  compact = false,
 }) {
   const listRef = useRef(null);
   const itemRefs = useRef([]);
@@ -282,7 +285,10 @@ export default function CareersList({
   }, []);
 
   return (
-    <section className={styles.careers} id={id}>
+    <section
+      className={`${styles.careers} ${compact ? styles.compact : ""}`}
+      id={id}
+    >
       <p>{heading}</p>
 
       <div className={styles.list} ref={listRef}>
@@ -308,6 +314,11 @@ export default function CareersList({
                 <h2>{opening.type}</h2>
               </div>
             </div>
+            {/* Mobile has no hover, so company and time show as a line
+                under the role instead of in the hover band. */}
+            <p className={styles.mobileMeta}>
+              {[opening.type, opening.location].filter(Boolean).join(" · ")}
+            </p>
           </div>
         ))}
       </div>

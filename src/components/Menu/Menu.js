@@ -14,8 +14,9 @@ import styles from "./Menu.module.css";
 gsap.registerPlugin(SplitText, useGSAP);
 
 const LEFT_LINKS = [
-  { label: "about", href: "/" },
-  { label: "work", href: "/work" },
+  { label: "work", href: "/#work" },
+  // Playground hidden for now; restore this line to bring it back.
+  // { label: "playground", href: "/playground" },
 ];
 
 const RIGHT_LINKS = [{ label: "contact", href: "/#contact" }];

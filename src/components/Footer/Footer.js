@@ -46,8 +46,7 @@ const NAV = [
   {
     title: "Pages",
     links: [
-      { label: "About", href: "/" },
-      { label: "Work", href: "/work" },
+      { label: "Work", href: "/" },
       { label: "Contact", href: "/#contact" },
     ],
   },
@@ -409,11 +408,13 @@ export default function Footer() {
         <div className={`container pad ${styles.inner}`}>
           <div className={styles.top}>
             <div className={styles.brand}>
-              <img
-                className={styles.brandLogo}
-                src="/images/logo.png"
-                alt={PROFILE.shortName}
-              />
+              <Link href="/" className={styles.brandLink} aria-label="Home">
+                <img
+                  className={styles.brandLogo}
+                  src="/images/logo.png"
+                  alt={PROFILE.shortName}
+                />
+              </Link>
               <p>{PROFILE.tagline}</p>
             </div>
 

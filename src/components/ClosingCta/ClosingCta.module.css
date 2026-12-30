@@ -1,0 +1,43 @@
+.cta {
+  position: relative;
+  width: 100%;
+  background-color: var(--base-100);
+  color: var(--base-1000);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2.5rem;
+  padding-top: 10rem;
+  padding-bottom: 4rem;
+}
+
+.title {
+  position: relative;
+}
+
+.callout {
+  z-index: 10;
+}
+
+.text {
+  max-width: 32rem;
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+  }
+
+  .title {
+    font-size: 3.25rem;
+  }
+
+  .callout {
+    display: none;
+  }
+}

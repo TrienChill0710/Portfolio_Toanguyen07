@@ -197,7 +197,7 @@
   border-radius: 0.5rem;
   box-shadow:
     0 0 0 0.375rem var(--base-100),
-    0 2rem 4rem -1rem rgba(15, 15, 15, 0.5);
+    0 0.75rem 1.5rem -0.75rem rgba(15, 15, 15, 0.18);
   transform: rotate(-1.5deg);
 }
 
@@ -291,7 +291,7 @@
      page: a hairline edge and soft shadow lift them off as cards. */
   box-shadow:
     0 0 0 1px rgba(15, 15, 15, 0.08),
-    0 1.25rem 2.5rem -1.5rem rgba(15, 15, 15, 0.35);
+    0 0.5rem 1rem -0.75rem rgba(15, 15, 15, 0.12);
 }
 
 .figureCutout img {
@@ -459,7 +459,7 @@
 .nextCard:hover .nextThumb {
   box-shadow:
     0 0 0 0.375rem var(--accent),
-    0 1.5rem 3rem -1rem rgba(15, 15, 15, 0.35);
+    0 0.75rem 1.5rem -0.75rem rgba(15, 15, 15, 0.18);
   transform: translateY(-0.35rem) rotate(-1deg);
 }
 
@@ -587,4 +587,476 @@
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+}
+
+/* ---- v2: case-study structure ---- */
+
+.tagline {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  opacity: 0.85;
+}
+
+.live {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 10rem;
+  color: inherit;
+  /* .mono only styles <p>, so set the mono type on this <a> directly */
+  font-family: var(--font-dm-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.live:hover {
+  background-color: var(--base-100);
+  color: var(--base-1000);
+}
+
+/* 01. 02. 03. */
+.numbered {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.numberedItem {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--base-1000);
+}
+
+.numberedItem:last-child {
+  padding-bottom: 0;
+}
+
+.numberedNo {
+  padding-top: 0.35rem;
+}
+
+.numberedBody .figure {
+  margin: 1.5rem 0 0;
+}
+
+.infoInner .numberedBody p,
+.infoInner .step p {
+  margin: 0 0 0.75rem;
+}
+
+.numberedTitle {
+  font-size: clamp(1.25rem, 1.5vw, 1.6rem) !important;
+  font-weight: 500;
+  line-height: 1.25 !important;
+}
+
+/* My role steps */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.step {
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--base-100);
+  box-shadow: 0 0 0 1px rgba(15, 15, 15, 0.08);
+}
+
+.stepHead {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.stepPhase {
+  opacity: 0.6;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.chips li {
+  font-family: var(--font-dm-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 10rem;
+  background-color: var(--base-300);
+}
+
+/* Write-it-yourself reminder (local draft) */
+.todo {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px dashed var(--base-800);
+  border-radius: 0.5rem;
+  background-color: rgba(255, 131, 86, 0.08);
+}
+
+.infoInner .todo p {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.todo p.mono {
+  color: var(--base-800);
+}
+
+/* Platform modules */
+.modules {
+  margin: 0 0 2rem;
+}
+
+.moduleLeadGrid,
+.moduleGrid {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.moduleLeadGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.moduleGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.moduleGridShots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.moduleGroup {
+  margin: 2rem 0 1rem !important;
+  opacity: 0.6;
+}
+
+.module {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--base-100);
+  box-shadow: 0 0 0 1px rgba(15, 15, 15, 0.08);
+}
+
+.moduleLead {
+  padding: 1.5rem;
+  background-color: var(--base-800);
+  box-shadow: none;
+}
+
+.infoInner .module p {
+  margin: 0;
+}
+
+.infoInner .module .moduleLabel {
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+
+.infoInner .module .moduleName {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.infoInner .moduleLead .moduleName {
+  font-family: var(--font-schabo);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.infoInner .module .moduleText {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+
+.infoInner .moduleLead .moduleText {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  opacity: 0.9;
+}
+
+.shot,
+.shotSlot {
+  margin: 0 0 1rem;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0.4rem;
+  box-shadow: 0 0 0 1px rgba(15, 15, 15, 0.08);
+}
+
+.shotSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  border: 2px dashed rgba(15, 15, 15, 0.2);
+  border-radius: 0.4rem;
+  background-color: rgba(15, 15, 15, 0.03);
+}
+
+.infoInner .shotSlot p {
+  margin: 0;
+  opacity: 0.55;
+}
+
+@media (max-width: 1000px) {
+  .moduleLeadGrid,
+  .moduleGrid,
+  .moduleGridShots {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Process timeline */
+.timeline {
+  --line: rgba(15, 15, 15, 0.18);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.timelineItem {
+  position: relative;
+  padding-top: 1.75rem;
+}
+
+/* the rail: each item draws its own segment so it spans the gaps too */
+.timelineItem::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  right: -1rem;
+  height: 1px;
+  background-color: var(--line);
+}
+
+.timelineItem:last-child::before {
+  right: 0;
+}
+
+.timelineDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background-color: var(--base-800);
+}
+
+.timelineNo {
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
+}
+
+.timelinePhase {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.infoInner .timelineOutput {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+
+@media (max-width: 1000px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .timelineItem {
+    padding-top: 0;
+  }
+
+  .timelineItem::before {
+    top: 0.4rem;
+    bottom: -1.5rem;
+    left: -1.1rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .timelineItem:last-child::before {
+    display: none;
+  }
+
+  .timelineDot {
+    top: 0.1rem;
+    left: -1.5rem;
+  }
+}
+
+/* Key decisions */
+.decisions {
+  position: relative;
+  width: 100%;
+  padding: 8rem 0 2rem;
+  background-color: var(--base-200);
+  color: var(--base-1000);
+}
+
+.decisionsHead {
+  width: 80%;
+  margin: 0 auto 4rem;
+}
+
+.decisionsHead h3 {
+  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  margin-bottom: 2.5rem;
+}
+
+.jump {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.jumpLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--base-1000);
+  color: var(--base-100);
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1),
+    background-color 0.3s;
+}
+
+.jumpLink:hover {
+  transform: translateY(-0.25rem);
+  background-color: var(--base-400);
+}
+
+.jumpTitle {
+  font-family: var(--font-host-grotesk);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.decision {
+  padding: 5rem 0;
+  border-top: 2px solid var(--base-1000);
+  width: 80%;
+  margin: 0 auto;
+  scroll-margin-top: 5rem;
+}
+
+.decision .infoInner {
+  width: 100%;
+}
+
+.decisionLabel {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.decisionLabel h3 {
+  position: static !important;
+}
+
+.decisionRow {
+  margin-bottom: 3rem;
+}
+
+.decisionRow:last-child {
+  margin-bottom: 0;
+}
+
+.rowLabel {
+  margin-bottom: 1rem !important;
+  opacity: 0.55;
+}
+
+.principle {
+  display: inline-block;
+  font-size: clamp(1.3rem, 1.6vw, 1.75rem) !important;
+  font-weight: 500;
+  line-height: 1.3 !important;
+  padding: 0.75rem 1rem;
+  border-radius: 0.4rem;
+  background-color: var(--base-700);
+}
+
+@media (max-width: 1000px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .decisions {
+    padding-top: 5rem;
+  }
+
+  .decisionsHead,
+  .decision {
+    width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .decision .infoInner {
+    padding: 0;
+  }
+
+  .decisionLabel {
+    position: static;
+  }
+
+  .numberedItem {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+}
+
+.jumpNo {
+  font-family: var(--font-dm-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  opacity: 0.6;
 }

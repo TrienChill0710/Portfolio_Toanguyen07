@@ -94,6 +94,11 @@
   gap: 1.25rem;
 }
 
+.brandLink {
+  align-self: flex-start;
+  display: block;
+}
+
 .brandLogo {
   height: clamp(4rem, 10vw, 9rem);
   width: auto;

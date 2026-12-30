@@ -1,0 +1,317 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 2.25rem 3rem;
+  background-color: var(--base-200);
+  color: var(--base-1000);
+  overflow: hidden;
+}
+
+.center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  max-width: 72rem;
+}
+
+/* ---- headline ---- */
+/* Same display face as the rest of the site (SCHABO, uppercase). */
+.headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(4rem, 10.5vw, 11rem);
+  line-height: 0.85;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.12em;
+}
+
+.line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.14em;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  margin-top: -0.06em;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--base-1000);
+  background-color: var(--base-500);
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* ---- sub ---- */
+.sub {
+  max-width: 44rem;
+  font-size: clamp(1.1rem, 1.55vw, 1.5rem) !important;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* Key phrases: an orange highlighter swipe behind dark text (orange text
+   alone is too low-contrast on the beige). GSAP grows background-size
+   from 0% to 100% so the marker draws left → right on load. */
+.sub strong {
+  font-weight: 600;
+  color: var(--base-1000);
+  padding: 0 0.15em;
+  margin: 0 -0.05em;
+  border-radius: 0.2em;
+  background-image: linear-gradient(
+    100deg,
+    rgba(255, 131, 86, 0.85) 0%,
+    var(--base-800) 45%,
+    rgba(255, 131, 86, 0.9) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---- scroll cue ---- */
+.cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-dm-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cueArrow {
+  width: 1.1rem;
+  height: 2.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+.cue:hover .cueArrow {
+  animation-duration: 0.9s;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-0.2rem);
+  }
+  50% {
+    transform: translateY(0.4rem);
+  }
+}
+
+/* ---- stickers ---- */
+.sticker {
+  position: absolute;
+  z-index: 1;
+}
+
+.float {
+  position: relative;
+  display: block;
+  animation: bob 5s ease-in-out infinite;
+}
+
+/* Callout is absolute by default: let it sit in the flow of the sticker. */
+.float > div[data-callout] {
+  position: relative;
+  font-size: 1.35rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 10rem;
+  border: 2px solid var(--base-1000);
+}
+
+.float > div[data-callout] span {
+  font-size: 1.35rem;
+}
+
+.icon svg,
+.sparkle svg {
+  display: block;
+  fill: none;
+  stroke: var(--base-1000);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon svg {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.sparkle {
+  position: absolute;
+  top: -1.6rem;
+  left: -1.4rem;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.sparkle svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--base-700);
+}
+
+.s1 {
+  top: 24%;
+  left: 6%;
+}
+
+.s2 {
+  top: 22%;
+  right: 10%;
+}
+
+.s2 .float {
+  animation-delay: -1.5s;
+  transform: rotate(8deg);
+}
+
+.s3 {
+  bottom: 26%;
+  left: 9%;
+}
+
+.s3 .float {
+  animation-delay: -3s;
+}
+
+.s4 {
+  bottom: 30%;
+  right: 6%;
+}
+
+.s4 .float {
+  animation-delay: -2.2s;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.6rem;
+  }
+}
+
+/* ---- tablet / mobile ---- */
+@media (max-width: 1200px) {
+  .s1 {
+    top: 14%;
+    left: 4%;
+  }
+
+  .s2 {
+    top: 13%;
+    right: 5%;
+  }
+
+  .s3,
+  .s4 {
+    bottom: 10%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    padding: 6rem 1.25rem 2.5rem;
+  }
+
+  .headline {
+    font-size: clamp(3.25rem, 15vw, 6rem);
+  }
+
+  .line {
+    white-space: normal;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .icon svg {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  /* Callouts are hidden on phones site-wide; keep the hero stickers. */
+  .float > div[data-callout] {
+    display: inline-flex;
+    padding: 0.55rem 1rem;
+  }
+
+  .float > div[data-callout],
+  .float > div[data-callout] span {
+    font-size: 1rem;
+  }
+
+  .sparkle {
+    width: 1.8rem;
+    height: 1.8rem;
+    top: -1.1rem;
+    left: -0.9rem;
+  }
+
+  .s1 {
+    top: 7.5rem;
+    left: 6%;
+  }
+
+  .s2 {
+    top: 7rem;
+    right: 7%;
+  }
+
+  .s3 {
+    bottom: 4%;
+    left: 7%;
+  }
+
+  .s4 {
+    bottom: 5%;
+    right: 6%;
+  }
+
+  .center {
+    padding-top: 3rem;
+  }
+
+
+}

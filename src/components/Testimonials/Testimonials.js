@@ -90,7 +90,13 @@ function isDesktop() {
   return window.innerWidth >= DESKTOP_MIN;
 }
 
-export default function Testimonials() {
+export default function Testimonials({
+  items = TESTIMONIALS,
+  heading = "Proof We Play Well With Others",
+  navLeft = "The Verdict",
+  navRight = "Five Stars, Mostly",
+}) {
+  const list = items.filter((item) => item.quote);
   const sectionRef = useRef(null);
   const cardElsRef = useRef([]);
 
@@ -295,15 +301,17 @@ export default function Testimonials() {
     { scope: sectionRef },
   );
 
+  if (list.length === 0) return null;
+
   return (
     <section className={styles.testimonials} ref={sectionRef}>
       <div className={styles.sectionNav}>
-        <SectionNav left="The Verdict" right="Five Stars, Mostly" />
+        <SectionNav left={navLeft} right={navRight} />
       </div>
 
       <Copy splitType="words">
         <h2 className={styles.heading}>
-          Proof We Play Well With Others
+          {heading}
           <Callout
             className={styles.callout}
             label="No edits"
@@ -316,9 +324,9 @@ export default function Testimonials() {
       </Copy>
 
       <div className={styles.cards}>
-        {TESTIMONIALS.map((item, i) => (
+        {list.map((item, i) => (
           <article
-            key={item.name}
+            key={i}
             className={`${styles.card} ${styles[item.tone]}`}
             ref={(el) => {
               cardElsRef.current[i] = el;
@@ -339,6 +347,16 @@ export default function Testimonials() {
               <div className={styles.meta}>
                 <h6 className={styles.name}>{item.name}</h6>
                 <p className={`mono ${styles.role} sm`}>{item.role}</p>
+                {item.href && (
+                  <a
+                    className={`mono sm ${styles.role}`}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn ↗
+                  </a>
+                )}
               </div>
             </div>
           </article>

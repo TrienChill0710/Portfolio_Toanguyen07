@@ -158,3 +158,75 @@ export const SKILLS = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------------------
+// v2 (case-study layout) — structure learned from a reference portfolio:
+// Hero positioning → Selected work → Experience → Playground → Testimonials
+// → closing CTA that repeats the hero line.
+// ---------------------------------------------------------------------------
+
+export const HERO = {
+  // Big statement (2 lines). Keep it short and specific to you.
+  // Line one sits left with your portrait after it; line two sits right.
+  lineOne: "Balance The",
+  lineTwo: "Business & The User.",
+  // Left column intro under the headline. TODO(Toan): viết lại đoạn giới thiệu.
+  intro:
+    "Hey there! I'm a Vietnamese-born designer who lives a freestyle life and is passionate about digital product design. With over 4 years of hands-on experience, I deliver user-friendly, intuitive and engaging interfaces.",
+  positioning:
+    "I turn complex product requirements into intuitive, end-to-end experiences that strike a balance between business effectiveness and user experience.",
+  currently:
+    "Currently: designing an AI-powered campaign creation flow on PrintBase at OpenCommerce Group.",
+  // Set to false to hide the badge.
+  openToWork: true,
+  meta: [
+    { label: "Role", value: "Product Designer · AI Workflow" },
+    { label: "Experience", value: "4+ years in design" },
+    { label: "Based in", value: "Hanoi, Vietnam" },
+  ],
+};
+
+// Closing CTA, echoes the hero line.
+export const CTA = {
+  lineOne: "Got A Problem",
+  lineTwo: "Worth Balancing?",
+  text: "I'm open to Product Designer opportunities and conversations with teams building thoughtful products.",
+};
+
+// Work experience only (study & courses live in SKILLS → Education).
+export const WORK_EXPERIENCE = EXPERIENCE.filter((item) =>
+  ["Product Designer", "UI/UX Designer", "UX Designer"].includes(item.role),
+);
+
+// TODO(Toan): thay bằng lời nhận xét thật (lead, PM, đồng nghiệp) kèm link LinkedIn.
+// Đừng để placeholder khi deploy. Item nào có `quote` rỗng sẽ bị ẩn;
+// nếu cả mảng rỗng thì cả section Testimonials bị ẩn.
+export const TESTIMONIALS = [
+  {
+    quote:
+      "[Placeholder] Lời nhận xét từ PM / lead ở OpenCommerce Group, nói về cách bạn làm việc.",
+    name: "[Tên người nhận xét]",
+    role: "[Chức danh] @OpenCommerce Group",
+    href: "",
+    avatar: "/images/testimonials/testimonial_img_1.jpg",
+    tone: "light",
+  },
+  {
+    quote:
+      "[Placeholder] Lời nhận xét từ đồng nghiệp ở Vnext Software.",
+    name: "[Tên người nhận xét]",
+    role: "[Chức danh] @Vnext Software",
+    href: "",
+    avatar: "/images/testimonials/testimonial_img_2.jpg",
+    tone: "dark",
+  },
+  {
+    quote:
+      "[Placeholder] Lời nhận xét từ đồng nghiệp ở Bond VietNam.",
+    name: "[Tên người nhận xét]",
+    role: "[Chức danh] @Bond VietNam",
+    href: "",
+    avatar: "/images/testimonials/testimonial_img_3.jpg",
+    tone: "light",
+  },
+];

@@ -1,0 +1,6 @@
+.section {
+  position: relative;
+  width: 100%;
+  background-color: var(--base-1000);
+  color: var(--base-100);
+}

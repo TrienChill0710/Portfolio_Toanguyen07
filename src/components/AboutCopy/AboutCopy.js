@@ -38,7 +38,7 @@ export default function AboutCopy() {
             </Copy>
             <Copy>
               <p className={`mono ${styles.link}`}>
-                <Link href="/work">
+                <Link href="/#work">
                   See My Work{" "}
                   <TiLocationArrow className={styles.arrow} aria-hidden="true" />
                   <span className={styles.underline} aria-hidden="true" />

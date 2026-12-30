@@ -98,7 +98,7 @@ export default function TransitionProvider({ children }) {
     });
 
     wordsRef.current = splitRef.current.words;
-    gsap.set(wordsRef.current, { y: "100%" });
+    gsap.set(wordsRef.current, { y: "115%" });
   };
 
   useEffect(() => {
@@ -120,7 +120,7 @@ export default function TransitionProvider({ children }) {
       scaleX: 0,
     });
 
-    tl.set(wordsRef.current, { y: "100%" });
+    tl.set(wordsRef.current, { y: "115%" });
 
     tl.to(blocksRef.current, {
       scaleX: 1,
@@ -158,7 +158,7 @@ export default function TransitionProvider({ children }) {
     });
 
     tl.to(wordsRef.current, {
-      y: "100%",
+      y: "115%",
       duration: 1,
       ease: "power4.out",
       stagger: 0.1,
